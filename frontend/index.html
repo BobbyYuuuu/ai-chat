@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat Messenger</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="title">Chat Messenger</div>
+        <div class="actions">
+          <button id="changeRoleBtn" class="icon-btn" title="Change role">⚙️</button>
+          <button id="clearChatBtn" class="icon-btn" title="Clear chat">🗑️</button>
+        </div>
+      </header>
+
+      <main id="messages" class="messages" aria-live="polite"></main>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <input id="messageInput" class="input" type="text" placeholder="Type a message…" aria-label="Message" />
+        <button id="sendBtn" class="send" type="submit" aria-label="Send">Send</button>
+      </form>
+    </div>
+
+    <!-- Role modal -->
+    <div id="roleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="roleTitle">
+      <div class="modal-card">
+        <h2 id="roleTitle">Who should I be?</h2>
+        <p class="sub">Pick a role for the assistant (for example: <em>caring sister</em>, <em>coach</em>, <em>math tutor</em>).</p>
+        <form id="roleForm">
+          <label for="roleInput" class="label">Assistant role</label>
+          <input id="roleInput" type="text" class="input" placeholder="e.g., caring sister" />
+          <div class="row">
+            <button type="submit" class="primary">Start chat</button>
+            <button type="button" id="skipRoleBtn" class="ghost">Skip</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
